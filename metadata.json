@@ -1,0 +1,6 @@
+{
+  "name": "Billy Auto Paint",
+  "description": "Fabricación, igualación computarizada con espectrofotómetro y venta de pinturas y recubrimientos para el sector automotriz, industrial y del hogar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
