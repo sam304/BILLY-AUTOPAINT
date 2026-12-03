@@ -1,4 +1,13 @@
-export const WHATSAPP_NUMBER = '5215548902100';
+import divAutomotrizImg from '../assets/images/div_automotriz_1796258344673.jpg';
+import divIndustrialImg from '../assets/images/div_industrial_1796258345164.jpg';
+import divHogarImg from '../assets/images/div_hogar_1796258349311.jpg';
+
+export const WHATSAPP_NUMBER = '18298038911';
+export const CONTACT_PHONE_DISPLAY = '+1 (829) 803-8911';
+export const CONTACT_PHONE_TEL = 'tel:+18298038911';
+export const SHOP_ADDRESS_SHORT = 'Avenida Estados Unidos, Plaza Caney, Local 6';
+export const SHOP_ADDRESS_FULL =
+  'Avenida Estados Unidos, Plaza Caney, Local 6, Bávaro, Punta Cana, La Altagracia, República Dominicana';
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -35,7 +44,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     subtitle: 'Igualación computarizada OEM y sistema de repintado completo',
     description:
       'Formulación exacta para talleres de hojalatería, agencias y restauradores. Lectura multiángulo por espectrofotómetro para igualar perlas, aluminios y tricapas sin diferencias de tono entre paneles.',
-    image: '/src/assets/images/div_automotriz_1796258344673.jpg',
+    image: divAutomotrizImg,
     imageAlt: 'Aplicación de pintura automotriz rojo metálico bicapa con pistola HVLP en cabina',
     fallbackGradient: 'from-[#2A1215] via-[#1A1D22] to-[#121417]',
     accentHex: '#E63946',
@@ -71,7 +80,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     subtitle: 'Recubrimientos de alto desempeño y protección anticorrosiva',
     description:
       'Sistemas diseñados para plantas de manufactura, estructuras metálicas, pisos de tráfico pesado y maquinaria. Formulaciones bajo carta RAL y normas de señalización industrial.',
-    image: '/src/assets/images/div_industrial_1796258345164.jpg',
+    image: divIndustrialImg,
     imageAlt: 'Nave industrial con piso epóxico gris satinado, señalización amarilla y estructura de acero protegida',
     fallbackGradient: 'from-[#262010] via-[#1A1D22] to-[#121417]',
     accentHex: '#FFB703',
@@ -102,7 +111,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     subtitle: 'Miles de tonos preparables al instante en acabados arquitectónicos',
     description:
       'Pinturas de alto rendimiento para proyectos residenciales, remodelaciones y obra comercial. Preparamos cualquier tono de carta arquitectónica, Pantone o muestra física en minutos.',
-    image: '/src/assets/images/div_hogar_1796258349311.jpg',
+    image: divHogarImg,
     imageAlt: 'Muro interior con acabado mate arquitectónico, abanico de tonos y rodillo de microfibra',
     fallbackGradient: 'from-[#25272C] via-[#1C1F24] to-[#121417]',
     accentHex: '#121417',
@@ -326,5 +335,5 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const BUSINESS_HOURS = [
   { days: 'Lunes a Viernes', hours: '08:00 — 18:30' },
   { days: 'Sábados', hours: '08:30 — 14:30' },
-  { days: 'Domingos', hours: 'Cerrado' },
+  { days: 'Domingos', hours: '08:30 — 12:00 (mediodía)' },
 ];

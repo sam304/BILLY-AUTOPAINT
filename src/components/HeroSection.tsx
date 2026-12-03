@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Calculator, Pipette } from 'lucide-react';
+import heroPaintLabImg from '../assets/images/hero_paint_lab_1796258342991.jpg';
 
-const HERO_IMAGE = '/src/assets/images/hero_paint_lab_1796258342991.jpg';
+const HERO_IMAGE = heroPaintLabImg;
 
 const PRECISION_METRICS = [
   {

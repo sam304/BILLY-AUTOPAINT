@@ -11,6 +11,7 @@ const STORAGE_KEY = 'billy_auto_paint_custom_logo_v1';
 export interface CustomLogoConfig {
   dataUrl: string | null;
   showWordmark: boolean;
+  wordmarkPreferenceVersion?: number;
 }
 
 interface LogoContextValue {
@@ -25,7 +26,8 @@ interface LogoContextValue {
 
 const DEFAULT_CONFIG: CustomLogoConfig = {
   dataUrl: null,
-  showWordmark: true,
+  showWordmark: false,
+  wordmarkPreferenceVersion: 2,
 };
 
 const DEFAULT_FAVICON =
@@ -38,10 +40,11 @@ function loadStoredConfig(): CustomLogoConfig {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_CONFIG;
     const parsed = JSON.parse(raw) as Partial<CustomLogoConfig>;
+    const hasV2Pref = parsed.wordmarkPreferenceVersion === 2;
     return {
       dataUrl: typeof parsed.dataUrl === 'string' ? parsed.dataUrl : null,
-      showWordmark:
-        typeof parsed.showWordmark === 'boolean' ? parsed.showWordmark : true,
+      showWordmark: hasV2Pref && typeof parsed.showWordmark === 'boolean' ? parsed.showWordmark : false,
+      wordmarkPreferenceVersion: 2,
     };
   } catch {
     return DEFAULT_CONFIG;
@@ -70,11 +73,15 @@ export function LogoProvider({ children }: { children: ReactNode }) {
   }, [config]);
 
   const setCustomLogo = (dataUrl: string, showWordmark = config.showWordmark) => {
-    setConfig({ dataUrl, showWordmark });
+    setConfig({ dataUrl, showWordmark, wordmarkPreferenceVersion: 2 });
   };
 
   const setShowWordmark = (show: boolean) => {
-    setConfig((prev) => ({ ...prev, showWordmark: show }));
+    setConfig((prev) => ({
+      ...prev,
+      showWordmark: show,
+      wordmarkPreferenceVersion: 2,
+    }));
   };
 
   const resetLogo = () => {

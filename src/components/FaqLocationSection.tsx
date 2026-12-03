@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { ChevronDown, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
-import { BUSINESS_HOURS, FAQ_ITEMS, buildWhatsAppUrl } from '../data/catalog';
+import {
+  BUSINESS_HOURS,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  FAQ_ITEMS,
+  SHOP_ADDRESS_FULL,
+  SHOP_ADDRESS_SHORT,
+  buildWhatsAppUrl,
+} from '../data/catalog';
 
 export function FaqLocationSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -10,10 +18,10 @@ export function FaqLocationSection() {
   };
 
   const directionsUrl =
-    'https://www.openstreetmap.org/?mlat=19.4488&mlon=-99.1674#map=16/19.4488/-99.1674';
+    'https://www.google.com/maps/search/?api=1&query=18.68632,-68.45343';
 
   const whatsappContactUrl = buildWhatsAppUrl(
-    'Hola Billy Auto Paint, necesito confirmar disponibilidad en mostrador y ubicación.'
+    'Hola Billy Auto Paint, necesito confirmar disponibilidad en mostrador y ubicación en Plaza Caney.'
   );
 
   return (
@@ -66,18 +74,18 @@ export function FaqLocationSection() {
           {/* Right: Location Map, Hours & Pickup Details */}
           <div className="lg:col-span-6">
             <p className="font-mono text-xs text-neutral-500 mb-2">
-              Sucursal Matriz y Laboratorio de Color
+              Bávaro, Punta Cana · La Altagracia, República Dominicana
             </p>
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#121417]">
               Horarios de atención y ubicación
             </h2>
 
-            {/* Embedded interactive map */}
+            {/* Embedded interactive map pinned to Plaza Caney, Avenida Estados Unidos */}
             <div className="mt-8 rounded-xl overflow-hidden border border-neutral-200 bg-neutral-100">
               <div className="relative w-full h-64 sm:h-72">
                 <iframe
-                  title="Ubicación de laboratorio y tienda Billy Auto Paint"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=-99.1765%2C19.4435%2C-99.1583%2C19.4541&layer=mapnik&marker=19.4488%2C-99.1674"
+                  title="Ubicación de Billy Auto Paint — Avenida Estados Unidos, Plaza Caney, Local 6, Bávaro, Punta Cana"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=-68.4620%2C18.6815%2C-68.4450%2C18.6912&layer=mapnik&marker=18.68632%2C-68.45343"
                   loading="lazy"
                   className="w-full h-full border-0"
                 />
@@ -90,13 +98,8 @@ export function FaqLocationSection() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#121417]">
-                      Calzada Industrial Norte 482, Zona Talleres
-                    </p>
-                    <p className="text-xs text-neutral-600 mt-0.5">
-                      Acceso directo para carga de cubetas y estacionamiento frontal para lectura de
-                      espectrofotómetro en tu vehículo.
-                    </p>
+                    <p className="text-sm font-semibold text-[#121417]">{SHOP_ADDRESS_SHORT}</p>
+                    <p className="text-xs text-neutral-600 mt-0.5">{SHOP_ADDRESS_FULL}</p>
                   </div>
                 </div>
                 <a
@@ -146,11 +149,16 @@ export function FaqLocationSection() {
                       rel="noopener noreferrer"
                       className="font-mono text-xs font-semibold text-[#E63946] hover:underline tabular-nums"
                     >
-                      WhatsApp Lab: +52 55 4890 2100
+                      WhatsApp: {CONTACT_PHONE_DISPLAY}
                     </a>
                   </li>
-                  <li className="font-mono text-xs text-neutral-600 tabular-nums">
-                    Mostrador: +52 55 4890 2105
+                  <li>
+                    <a
+                      href={CONTACT_PHONE_TEL}
+                      className="font-mono text-xs text-neutral-700 hover:text-[#121417] hover:underline tabular-nums"
+                    >
+                      Teléfono: {CONTACT_PHONE_DISPLAY}
+                    </a>
                   </li>
                   <li className="flex items-center gap-2 text-xs text-neutral-600">
                     <Mail className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />

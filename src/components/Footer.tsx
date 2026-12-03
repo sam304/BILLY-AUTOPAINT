@@ -1,4 +1,9 @@
-import { buildWhatsAppUrl } from '../data/catalog';
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  SHOP_ADDRESS_FULL,
+  buildWhatsAppUrl,
+} from '../data/catalog';
 import { useLogo } from '../context/LogoContext';
 import { BrandLogo } from './BrandLogo';
 
@@ -72,18 +77,26 @@ export function Footer() {
           <div className="md:col-span-4">
             <h3 className="font-display text-sm font-semibold text-white">Laboratorio y Pedidos</h3>
             <ul className="mt-3 space-y-2 text-sm text-neutral-400">
-              <li>Calzada Industrial Norte 482, Zona Talleres</li>
+              <li>{SHOP_ADDRESS_FULL}</li>
               <li className="font-mono text-xs text-neutral-300 tabular-nums">
-                Lun–Vie 08:00–18:30 · Sáb 08:30–14:30
+                Lun–Vie 08:00–18:30 · Sáb 08:30–14:30 · Dom 08:30–12:00
               </li>
               <li>
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#FFB703] hover:text-[#FFD059] font-medium transition-colors"
+                  className="text-[#FFB703] hover:text-[#FFD059] font-medium transition-colors font-mono text-xs tabular-nums"
                 >
-                  WhatsApp Laboratorio: +52 55 4890 2100
+                  WhatsApp: {CONTACT_PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT_PHONE_TEL}
+                  className="text-neutral-300 hover:text-white transition-colors font-mono text-xs tabular-nums"
+                >
+                  Teléfono: {CONTACT_PHONE_DISPLAY}
                 </a>
               </li>
               <li>laboratorio@billyautopaint.com</li>

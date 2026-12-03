@@ -272,7 +272,7 @@ export function B2BPortal() {
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="55 4890 2100"
+                      placeholder="+1 (829) 803-8911"
                       className="w-full h-11 px-3.5 rounded-md bg-[#121417] border border-white/15 text-sm font-mono tabular-nums text-white placeholder:font-sans placeholder:text-neutral-500 focus:border-[#FFB703] focus:outline-none"
                     />
                   </div>
